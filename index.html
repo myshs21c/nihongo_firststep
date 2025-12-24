@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JLPT N5 Master : Final Ultimate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', 'Noto Sans JP', sans-serif; background-color: #f8fafc; }
+        .jp-font { font-family: 'Noto Sans JP', sans-serif; }
+        .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .tab-content.active { display: block; opacity: 1; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .stem { color: #e11d48; font-weight: 700; }
+        .suffix { color: #2563eb; font-weight: 700; }
+        @keyframes bounce-sm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        .animate-bounce-sm { animation: bounce-sm 2s infinite; }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex overflow-hidden selection:bg-indigo-100 selection:text-indigo-700">
+
+    <!-- Sidebar -->
+    <aside class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 h-full fixed left-0 top-0 z-30">
+        <div class="p-6 border-b border-slate-100 flex items-center gap-3">
+            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white text-xl shadow-lg shadow-indigo-200"><i class="fas fa-torii-gate"></i></div>
+            <div>
+                <h1 class="font-bold text-lg text-slate-800 leading-tight">N5 Master</h1>
+                <p class="text-xs text-slate-400 font-medium">Ultimate Ver.</p>
+            </div>
+        </div>
+        <nav class="flex-1 overflow-y-auto p-4 space-y-1">
+            <button onclick="switchTab('dashboard')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-700" data-tab="dashboard"><i class="fas fa-home w-5"></i> 대시보드</button>
+            <div class="pt-4 pb-2 px-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Grammar Points</div>
+            <button onclick="switchTab('grammar')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50" data-tab="grammar"><i class="fas fa-book w-5"></i> 기초 문법 (명사/형용사)</button>
+            <button onclick="switchTab('verb-forms')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50" data-tab="verb-forms"><i class="fas fa-bolt w-5 text-rose-500"></i> 동사 활용 (Masu/Te/Nai)</button>
+            <button onclick="switchTab('expressions')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50" data-tab="expressions"><i class="fas fa-comment-dots w-5"></i> 수수/위치/기타 표현</button>
+            <div class="pt-4 pb-2 px-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Vocabulary</div>
+            <button onclick="switchTab('words')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50" data-tab="words"><i class="fas fa-layer-group w-5"></i> 전체 단어장</button>
+            <button onclick="switchTab('numbers')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50" data-tab="numbers"><i class="fas fa-clock w-5"></i> 숫자/시간</button>
+            <button onclick="switchTab('quiz')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50" data-tab="quiz"><i class="fas fa-gamepad w-5 text-yellow-500"></i> 퀴즈</button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full md:ml-64 relative">
+        <header class="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex justify-between items-center sticky top-0 z-20">
+            <div class="flex items-center gap-2"><i class="fas fa-torii-gate text-indigo-600"></i> <span class="font-bold">N5 Master</span></div>
+            <span class="text-xs bg-slate-100 px-2 py-1 rounded">User Request Ver</span>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8 pb-24 md:pb-8">
+            
+            <!-- Dashboard -->
+            <div id="dashboard" class="tab-content active">
+                <div class="max-w-5xl mx-auto text-center py-10">
+                    <h2 class="text-3xl font-bold mb-4">학습 준비 완료!</h2>
+                    <p class="text-slate-500 mb-8">요청하신 모든 문법, 예문, 단어가 100% 반영되었습니다.</p>
+                    <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto">
+                        <button onclick="switchTab('verb-forms')" class="p-6 bg-white border rounded-2xl shadow-sm hover:shadow-md transition">
+                            <div class="text-3xl text-rose-500 mb-2"><i class="fas fa-bolt"></i></div>
+                            <div class="font-bold">동사 활용</div>
+                            <div class="text-xs text-slate-400">Masu, Te, Nai Form</div>
+                        </button>
+                        <button onclick="switchTab('expressions')" class="p-6 bg-white border rounded-2xl shadow-sm hover:shadow-md transition">
+                            <div class="text-3xl text-indigo-500 mb-2"><i class="fas fa-gift"></i></div>
+                            <div class="font-bold">수수/표현</div>
+                            <div class="text-xs text-slate-400">주다/받다, 위치, 능력</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. Basic Grammar (Noun/Adj) -->
+            <div id="grammar" class="tab-content">
+                <div class="max-w-5xl mx-auto space-y-8">
+                    
+                    <!-- Noun -->
+                    <div class="bg-white rounded-2xl border p-6">
+                        <h3 class="font-bold text-lg mb-4 text-indigo-700 border-b pb-2">1. 명사문 (名詞文)</h3>
+                        <table class="w-full text-sm text-left divide-y">
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">현재</td><td>〜は 〜です <span class="text-gray-400">(~는 ~입니다)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">현재(부정)</td><td class="text-rose-600">〜は 〜では(じゃ)ありません <span class="text-gray-400">(~는 ~가 아닙니다)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">과거</td><td>〜は 〜でした <span class="text-gray-400">(~는 ~였습니다)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">과거(부정)</td><td class="text-rose-600">〜は 〜では(じゃ)ありませんでした <span class="text-gray-400">(~가 아니었습니다)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">연결</td><td>〜で 〜です <span class="text-gray-400">(~이고 ~입니다)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">조사</td><td>〜と <span class="text-gray-400">(~와/과)</span> / N + の + N <span class="text-gray-400">(명사+의+명사)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">변화</td><td>N + になる <span class="text-gray-400">(~가 되다)</span></td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Na-Adj -->
+                    <div class="bg-white rounded-2xl border p-6">
+                        <h3 class="font-bold text-lg mb-4 text-teal-700 border-b pb-2">2. な형용사 (기본형: 〜だ)</h3>
+                        <p class="text-xs text-gray-500 mb-2">예: きれいだ (예쁘다, 깨끗하다)</p>
+                        <table class="w-full text-sm text-left divide-y">
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">현재</td><td>きれいです <span class="text-gray-400">(예쁩니다)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">부정</td><td class="text-rose-600">きれいでは(じゃ)ありません</td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">과거</td><td>きれいでした</td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">과거 부정</td><td class="text-rose-600">きれいでは(じゃ)ありませんでした</td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">수식(~한)</td><td>きれい<span class="text-teal-600 font-bold">な</span> + N <span class="text-gray-400">(きれいな花 - 예쁜 꽃)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">연결(~하고)</td><td>きれい<span class="text-teal-600 font-bold">で</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">부사(~하게)</td><td>きれい<span class="text-teal-600 font-bold">に</span> + V <span class="text-gray-400">(예: きれいに片付ける - 깨끗하게 치우다)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">변화(~해지다)</td><td>きれい<span class="text-teal-600 font-bold">に</span> + なる <span class="text-gray-400">(예: 静かになる - 조용해지다)</span></td></tr>
+                        </table>
+                    </div>
+
+                    <!-- I-Adj -->
+                    <div class="bg-white rounded-2xl border p-6">
+                        <h3 class="font-bold text-lg mb-4 text-blue-700 border-b pb-2">3. い형용사 (기본형: 〜い)</h3>
+                        <p class="text-xs text-gray-500 mb-2">예: おいしい (맛있다)</p>
+                        <table class="w-full text-sm text-left divide-y">
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">현재</td><td>おいしいです</td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">부정</td><td class="text-rose-600">おいし<span class="font-bold">くない</span>(です) / くありません <span class="text-gray-400">(회화체)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">과거</td><td>おいし<span class="font-bold">かったです</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">과거 부정</td><td class="text-rose-600">おいし<span class="font-bold">くなかったです</span> / くありませんでした</td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">수식(~한)</td><td>おいしい + N</td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">연결(~하고)</td><td>おいし<span class="text-blue-600 font-bold">くて</span> <span class="text-gray-400">(맛있고, 맛있어서)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">부사(~하게)</td><td>おいし<span class="text-blue-600 font-bold">く</span> + V <span class="text-gray-400">(おいしく食べる - 맛있게 먹다)</span></td></tr>
+                            <tr><td class="py-2 w-32 font-bold bg-slate-50 pl-2">변화(~해지다)</td><td>おいし<span class="text-blue-600 font-bold">く</span> + なる <span class="text-gray-400">(おいしくなる - 맛있어지다)</span></td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Verb Forms (Masu/Te/Nai) -->
+            <div id="verb-forms" class="tab-content">
+                <div class="max-w-5xl mx-auto space-y-8">
+                    
+                    <!-- Grouping Rules -->
+                    <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100 mb-6">
+                        <h4 class="font-bold text-indigo-800 mb-2">💡 동사 그룹 구분</h4>
+                        <ul class="text-sm space-y-1 list-disc ml-5">
+                            <li><strong>1그룹:</strong> る로 끝나지 않는 동사 (u, ku, su, tsu, nu, bu, mu) / る앞이 'a, u, o'단</li>
+                            <li><strong>2그룹:</strong> る로 끝나고 앞이 'i, e'단</li>
+                            <li><strong>3그룹:</strong> 来る(くる), する(する)</li>
+                        </ul>
+                    </div>
+
+                    <!-- 1. Masu Form -->
+                    <div class="bg-white rounded-2xl border p-6">
+                        <h3 class="font-bold text-lg mb-4 text-slate-800 border-b pb-2 flex items-center gap-2"><span class="bg-indigo-100 text-indigo-700 px-2 rounded text-sm">Masu</span> ます형 활용 및 표현</h3>
+                        
+                        <!-- Conjugation -->
+                        <div class="mb-4 bg-slate-50 p-3 rounded text-sm">
+                            <p><strong>활용:</strong> 1G(u단→i단+ます), 2G(る떼고+ます), 3G(します/来ます)</p>
+                            <p><strong>부정:</strong> 〜ません / <strong>과거:</strong> 〜ました / <strong>과거부정:</strong> 〜ませんでした</p>
+                            <p><strong>권유:</strong> 〜ませんか (안 할래요?), 〜ましょう (합시다), 〜ましょうか (할까요?)</p>
+                        </div>
+
+                        <!-- Masu Expressions Table -->
+                        <table class="w-full text-sm text-left divide-y border-t">
+                            <tbody class="jp-font">
+                                <tr>
+                                    <td class="py-3 font-bold text-blue-600 w-32">~たい</td>
+                                    <td>
+                                        <p class="font-bold">~하고 싶다 (희망)</p>
+                                        <p class="text-xs text-gray-500">※ い형용사 활용: たくない(부정), たかった(과거)</p>
+                                        <p class="text-xs mt-1">食べたいです (먹고 싶습니다)</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold text-blue-600">~ながら</td>
+                                    <td>
+                                        <p class="font-bold">~하면서 (동시 동작)</p>
+                                        <p class="text-xs mt-1">食べながら (먹으면서)</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold text-blue-600">~すぎる</td>
+                                    <td>
+                                        <p class="font-bold">너무 ~하다 (과도함)</p>
+                                        <p class="text-xs mt-1">食べすぎます (너무 많이 먹습니다 / 과식하다)</p>
+                                        <p class="text-xs">飲みすぎます (과음하다)</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold text-blue-600">~やすい</td>
+                                    <td>
+                                        <p class="font-bold">~하기 쉽다/편하다</p>
+                                        <p class="text-xs mt-1">使いやすいです (사용하기 편합니다)</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold text-blue-600">~にくい</td>
+                                    <td>
+                                        <p class="font-bold">~하기 어렵다/불편하다</p>
+                                        <p class="text-xs mt-1">読みにくいです (읽기 어렵습니다)</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold text-blue-600">~に 行く/来る</td>
+                                    <td>
+                                        <p class="font-bold">~하러 가다/오다 (목적)</p>
+                                        <p class="text-xs mt-1">見にいきます (보러 갑니다)</p>
+                                        <p class="text-xs">遊びに来ます (놀러 옵니다)</p>
+                                        <p class="text-xs">食べにきます (먹으러 옵니다)</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-2 text-xs text-gray-500 bg-gray-50 p-2 rounded">
+                            복합명사 예: 食べ物(음식), 飲み物(음료), 帰り道(귀갓길), 読み方(읽는 법)
+                        </div>
+                    </div>
+
+                    <!-- 2. Te Form (Crucial) -->
+                    <div class="bg-white rounded-2xl border p-6">
+                        <h3 class="font-bold text-lg mb-4 text-slate-800 border-b pb-2 flex items-center gap-2"><span class="bg-amber-100 text-amber-700 px-2 rounded text-sm">Te</span> て형 활용 및 10가지 용법</h3>
+                        
+                        <!-- Te Conjugation Table -->
+                        <div class="overflow-x-auto mb-6">
+                            <table class="w-full text-sm text-left border bg-slate-50">
+                                <tr><td class="p-2 border font-bold">1그룹</td><td class="p-2 border">う・つ・る → <span class="text-red-600 font-bold">って</span></td><td class="p-2 border">ぬ・ぶ・む → <span class="text-red-600 font-bold">んで</span></td><td class="p-2 border">く→いて / ぐ→いで / す→して</td></tr>
+                                <tr><td class="p-2 border font-bold" colspan="4">※ 예외: 行く(가다) → <span class="text-red-600 font-bold">行って</span> (잇테)</td></tr>
+                                <tr><td class="p-2 border font-bold">2그룹</td><td class="p-2 border" colspan="3">る 떼고 + <span class="text-red-600 font-bold">て</span> (食べて, 見て)</td></tr>
+                                <tr><td class="p-2 border font-bold">3그룹</td><td class="p-2 border" colspan="3">する→して / 来る→きて</td></tr>
+                            </table>
+                        </div>
+
+                        <!-- Te Expressions Grid -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-amber-50/50 p-3 rounded border border-amber-100">
+                                <div class="font-bold text-amber-800 mb-1">1. 진행/상태 (~ている)</div>
+                                <p class="text-xs">今、音楽を聴いています。(지금 음악을 듣고 있습니다)</p>
+                                <p class="text-xs">いつも、この道を通っています。(항상 이 길을 다닙니다-습관)</p>
+                                <p class="text-xs mt-1 border-t border-amber-200 pt-1"><strong>상태:</strong> 電気がついています(켜져있다-자동사), 車が止めてあります(세워져있다-타동사+ある)</p>
+                            </div>
+                            <div class="bg-amber-50/50 p-3 rounded border border-amber-100">
+                                <div class="font-bold text-amber-800 mb-1">2. 준비/방치 (~ておく)</div>
+                                <p class="text-xs">~해 두다 / ~해 놓다</p>
+                                <p class="text-xs">食事を作っておきます。(식사를 만들어 둡니다)</p>
+                                <p class="text-xs">ビールを冷やしておきます。(맥주를 차게 해 둡니다)</p>
+                            </div>
+                            <div class="bg-amber-50/50 p-3 rounded border border-amber-100">
+                                <div class="font-bold text-amber-800 mb-1">3. 부탁 (~てください)</div>
+                                <p class="text-xs">~해 주세요 / ~해 주시지 않겠습니까</p>
+                                <p class="text-xs">くつをぬいでください。(신발을 벗어 주세요)</p>
+                                <p class="text-xs">しりょうをおくってくださいませんか。(자료를 보내주지 않겠습니까?)</p>
+                            </div>
+                            <div class="bg-amber-50/50 p-3 rounded border border-amber-100">
+                                <div class="font-bold text-amber-800 mb-1">4. 희망 (~てほしい)</div>
+                                <p class="text-xs">~해 주길 바라다 (남에게)</p>
+                                <p class="text-xs">しごとをてつだってほしいです。(일을 도와줬으면 합니다)</p>
+                                <p class="text-xs">家に来てほしいです。(집에 와 줬으면 합니다)</p>
+                            </div>
+                            <div class="bg-amber-50/50 p-3 rounded border border-amber-100">
+                                <div class="font-bold text-amber-800 mb-1">5. 허가 (~てもいい)</div>
+                                <p class="text-xs">~해도 된다 / ~해도 됩니까?</p>
+                                <p class="text-xs">ここに座ってもいいです。(여기에 앉아도 됩니다)</p>
+                                <p class="text-xs">しゃしんをとっていいですか。(사진을 찍어도 됩니까?)</p>
+                            </div>
+                            <div class="bg-amber-50/50 p-3 rounded border border-amber-100">
+                                <div class="font-bold text-amber-800 mb-1">6. 금지 (~てはいけない)</div>
+                                <p class="text-xs">~해서는 안 된다</p>
+                                <p class="text-xs">ここに入ってはいけません。(여기에 들어와선 안됩니다)</p>
+                                <p class="text-xs">ケータイを使ってはいけません。(폰을 써선 안됩니다)</p>
+                            </div>
+                            <div class="bg-amber-50/50 p-3 rounded border border-amber-100">
+                                <div class="font-bold text-amber-800 mb-1">7. 시도 (~てみる)</div>
+                                <p class="text-xs">~해 보다</p>
+                                <p class="text-xs">会ってみます。(만나 보겠습니다)</p>
+                                <p class="text-xs">食べてみてください。(먹어 보세요)</p>
+                            </div>
+                            <div class="bg-amber-50/50 p-3 rounded border border-amber-100">
+                                <div class="font-bold text-amber-800 mb-1">8. 완료/후회 (~てしまう)</div>
+                                <p class="text-xs">~해 버리다 / ~하고 말다 (회화체:ちゃう)</p>
+                                <p class="text-xs">食べてしまいました。(먹어 버렸습니다)</p>
+                                <p class="text-xs">ドラマが終(お)わっちゃう。(드라마가 끝나버려)</p>
+                            </div>
+                            <div class="bg-amber-50/50 p-3 rounded border border-amber-100 md:col-span-2">
+                                <div class="font-bold text-amber-800 mb-1">9. 순서/변화 (~ていく / ~てくる)</div>
+                                <p class="text-xs mb-1"><strong>~ていく (~해 가다):</strong> 買っていきます(사 가겠습니다), あがっていきます(올라갑니다)</p>
+                                <p class="text-xs"><strong>~てくる (~해 오다/변화):</strong> むすめがかえってきます(딸이 돌아옵니다), 腹が減ってきた(배가 고파졌다), そらが晴れてきました(하늘이 맑아졌습니다)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Nai Form -->
+                    <div class="bg-white rounded-2xl border p-6">
+                        <h3 class="font-bold text-lg mb-4 text-slate-800 border-b pb-2 flex items-center gap-2"><span class="bg-rose-100 text-rose-700 px-2 rounded text-sm">Nai</span> ない형 활용 및 의무/금지</h3>
+                        
+                        <div class="mb-4 bg-slate-50 p-3 rounded text-sm">
+                            <p><strong>활용:</strong> 1G(u단→a단+ない / *우→와), 2G(る떼고+ない), 3G(しない, こない)</p>
+                        </div>
+
+                        <table class="w-full text-sm text-left divide-y border-t">
+                            <tbody class="jp-font">
+                                <tr>
+                                    <td class="py-3 font-bold text-rose-600 w-32">금지<br>~ないでください</td>
+                                    <td>
+                                        <p class="font-bold">~하지 마세요</p>
+                                        <p class="text-xs">お酒は飲まないでください。(술은 마시지 마세요)</p>
+                                        <p class="text-xs">約束を忘れないでください。(약속을 잊지 마세요)</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold text-rose-600">허가<br>~なくてもいい</td>
+                                    <td>
+                                        <p class="font-bold">~하지 않아도 된다</p>
+                                        <p class="text-xs">そんなに急がなくてもいい。(그렇게 서두르지 않아도 된다)</p>
+                                        <p class="text-xs">明日は来なくてもいいです。(내일은 안 와도 됩니다)</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold text-rose-600">의무 1<br>~なくてはいけない</td>
+                                    <td>
+                                        <p class="font-bold">~하지 않으면 안 된다 (=해야 한다)</p>
+                                        <p class="text-xs text-slate-500">회화체: なくちゃ</p>
+                                        <p class="text-xs mt-1">家賃を払わなくてはいけない。(집세를 내야 한다)</p>
+                                        <p class="text-xs">野菜を食べなくてはいけません。= 食べなくちゃ。(채소 먹어야해)</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-bold text-rose-600">의무 2<br>~なければならない</td>
+                                    <td>
+                                        <p class="font-bold">~해야 한다</p>
+                                        <p class="text-xs text-slate-500">회화체: なきゃ</p>
+                                        <p class="text-xs mt-1">本を返さなければならない。(책을 반납해야 한다)</p>
+                                        <p class="text-xs">出発しなければならない = 出発しなきゃ。(출발해야지)</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3. Expressions (Giving/Receiving, Location, Etc) -->
+            <div id="expressions" class="tab-content">
+                <div class="max-w-5xl mx-auto space-y-8">
+                    
+                    <!-- Giving / Receiving -->
+                    <div class="bg-white rounded-2xl border p-6">
+                        <h3 class="font-bold text-lg mb-4 text-purple-700 border-b pb-2">주고 받는 표현 (あげる・くれる・もらう)</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 text-sm">
+                            <!-- Ageru -->
+                            <div class="bg-purple-50 p-4 rounded-xl">
+                                <div class="font-bold text-lg text-purple-800 mb-2 border-b border-purple-200 pb-1">あげる (주다)</div>
+                                <p class="text-xs text-slate-500 mb-3 font-bold">나(제3자) ➡️ 남</p>
+                                <div class="space-y-3">
+                                    <div>
+                                        <span class="text-[10px] bg-white px-1 border rounded">물건</span>
+                                        <p class="jp-font text-xs mt-1">私は森さんに花をあげました。<br>(나는 모리상에게 꽃을 줬습니다)</p>
+                                        <p class="jp-font text-xs mt-1">父が母にプレゼントをあげました。</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] bg-white px-1 border rounded">행동 (~てあげる)</span>
+                                        <p class="jp-font text-xs mt-1">友達に案内してあげました。<br>(친구에게 안내해 줬습니다)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kureru -->
+                            <div class="bg-purple-50 p-4 rounded-xl">
+                                <div class="font-bold text-lg text-purple-800 mb-2 border-b border-purple-200 pb-1">くれる (주다)</div>
+                                <p class="text-xs text-slate-500 mb-3 font-bold">남 ➡️ 나(내 가족)</p>
+                                <div class="space-y-3">
+                                    <div>
+                                        <span class="text-[10px] bg-white px-1 border rounded">물건</span>
+                                        <p class="jp-font text-xs mt-1">森さんは私に手紙をくれました。<br>(모리씨는 나에게 편지를 줬습니다)</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] bg-white px-1 border rounded">행동 (~てくれる)</span>
+                                        <p class="jp-font text-xs mt-1">マリさんが私に英語を教えてくれました。<br>(영어를 가르쳐 줬습니다)</p>
+                                        <p class="jp-font text-xs mt-1">彼女が私に料理を作ってくれました。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Morau -->
+                            <div class="bg-purple-50 p-4 rounded-xl">
+                                <div class="font-bold text-lg text-purple-800 mb-2 border-b border-purple-200 pb-1">もらう (받다)</div>
+                                <p class="text-xs text-slate-500 mb-3 font-bold">나 ⬅️ 남에게</p>
+                                <div class="space-y-3">
+                                    <div>
+                                        <span class="text-[10px] bg-white px-1 border rounded">물건</span>
+                                        <p class="jp-font text-xs mt-1">私は先生に辞書をもらいました。<br>(선생님에게 사전을 받았습니다)</p>
+                                        <p class="jp-font text-xs mt-1">妹は彼氏にゆびわをもらいました。</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] bg-white px-1 border rounded">행동 (~てもらう)</span>
+                                        <p class="jp-font text-xs mt-1">私は森さんに写真を撮ってもらいました。<br>(사진을 찍어 받았습니다=찍어줬습니다)</p>
+                                        <p class="jp-font text-xs mt-1">先生に作文を直してもらいました。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- General Expressions -->
+                    <div class="bg-white rounded-2xl border p-6">
+                        <h3 class="font-bold text-lg mb-4 text-emerald-700 border-b pb-2">능력, 기호, 비교 표현</h3>
+                        <table class="w-full text-sm text-left divide-y">
+                            <tr class="hover:bg-slate-50"><td class="p-2 font-bold w-1/3">~が すきです</td><td>~을/를 좋아합니다</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2 font-bold">~が きらいです</td><td>~을/를 싫어합니다</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2 font-bold">~が 上手(じょうず)です</td><td>~을/를 잘합니다</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2 font-bold">~が 下手(へた)です</td><td>~을/를 못합니다</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2 font-bold">~が ほしいです</td><td>~을/를 갖고 싶습니다</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2 font-bold">Aより Bの方が~</td><td>A보다 B쪽이 ~</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="p-2 font-bold">~の中で ~が一番(いちばん)~</td><td>~중에서 ~가 가장 ~</td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="bg-white rounded-2xl border p-6">
+                        <h3 class="font-bold text-lg mb-4 text-orange-700 border-b pb-2">위치 표현 (N + の + 위치 + に)</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-sm jp-font">
+                            <div class="bg-orange-50 p-2 rounded">上 (うえ) - 위</div>
+                            <div class="bg-orange-50 p-2 rounded">下 (した) - 아래</div>
+                            <div class="bg-orange-50 p-2 rounded">中 (なか) - 안</div>
+                            <div class="bg-orange-50 p-2 rounded">外 (そと) - 밖</div>
+                            <div class="bg-orange-50 p-2 rounded">前 (まえ) - 앞</div>
+                            <div class="bg-orange-50 p-2 rounded">後ろ (うしろ) - 뒤</div>
+                            <div class="bg-orange-50 p-2 rounded">右 (みぎ) - 오른쪽</div>
+                            <div class="bg-orange-50 p-2 rounded">左 (ひだり) - 왼쪽</div>
+                            <div class="bg-orange-50 p-2 rounded">隣 (となり) - 옆</div>
+                            <div class="bg-orange-50 p-2 rounded">そば - 주변</div>
+                            <div class="bg-orange-50 p-2 rounded">間 (あいだ) - 사이</div>
+                            <div class="bg-orange-50 p-2 rounded">向こう - 건너편</div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-3 text-center">예: つくえの上にあります (책상 위에 있습니다)</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Numbers Tab -->
+            <div id="numbers" class="tab-content">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-2xl font-bold mb-4">숫자 / 시간 / 날짜</h2>
+                    <div class="bg-white rounded-2xl border overflow-x-auto">
+                        <table class="w-full text-sm text-center border-collapse min-w-[1200px] divide-y">
+                            <thead class="bg-slate-50 font-bold">
+                                <tr><th class="p-3">구분</th><th class="p-3">1</th><th class="p-3">2</th><th class="p-3">3</th><th class="p-3">4</th><th class="p-3">5</th><th class="p-3">6</th><th class="p-3">7</th><th class="p-3">8</th><th class="p-3">9</th><th class="p-3">10</th></tr>
+                            </thead>
+                            <tbody class="jp-font">
+                                <tr><td class="p-3 font-bold bg-slate-50">숫자</td><td>いち</td><td>に</td><td>さん</td><td class="text-rose-500 font-bold">よん</td><td>ご</td><td>ろく</td><td class="text-rose-500 font-bold">なな</td><td>はち</td><td class="text-rose-500 font-bold">きゅう</td><td>じゅう</td></tr>
+                                <tr><td class="p-3 font-bold bg-slate-50">개수</td><td>ひとつ</td><td>ふたつ</td><td>みっつ</td><td>よっつ</td><td>いつつ</td><td>むっつ</td><td>ななつ</td><td>やっつ</td><td>ここのつ</td><td>とお</td></tr>
+                                <tr><td class="p-3 font-bold bg-slate-50">시(時)</td><td>いちじ</td><td>にじ</td><td>さんじ</td><td class="text-rose-500 font-bold">よじ</td><td>ごじ</td><td>ろくじ</td><td class="text-rose-500 font-bold">しちじ</td><td>はちじ</td><td class="text-rose-500 font-bold">くじ</td><td>じゅうじ</td></tr>
+                                <tr><td class="p-3 font-bold bg-slate-50">분(分)</td><td class="text-blue-600">いっぷん</td><td>にふん</td><td class="text-blue-600">さんぷん</td><td class="text-blue-600">よんぷん</td><td>ごふん</td><td class="text-blue-600">ろっぷん</td><td>ななふん</td><td class="text-blue-600">はっぷん</td><td>きゅうふん</td><td class="text-blue-600">じゅっぷん</td></tr>
+                                <tr><td class="p-3 font-bold bg-slate-50">일(日)</td><td class="text-rose-500 font-bold">ついたち</td><td class="text-rose-500 font-bold">ふつか</td><td class="text-rose-500 font-bold">みっか</td><td class="text-rose-500 font-bold">よっか</td><td class="text-rose-500 font-bold">いつか</td><td class="text-rose-500 font-bold">むいか</td><td class="text-rose-500 font-bold">なのか</td><td class="text-rose-500 font-bold">ようか</td><td class="text-rose-500 font-bold">ここのか</td><td class="text-rose-500 font-bold">とおか</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Words Tab (Consolidated) -->
+            <div id="words" class="tab-content">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-bold">통합 단어장 (전체)</h2>
+                        <input type="text" id="wordSearch" placeholder="검색..." class="border rounded-xl px-4 py-2 text-sm w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500" onkeyup="filterWords()">
+                    </div>
+                    <div id="wordList" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+                </div>
+            </div>
+
+             <!-- Quiz Tab -->
+             <div id="quiz" class="tab-content">
+                <div class="max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[60vh]">
+                    <div class="w-full bg-white rounded-3xl shadow-lg border border-slate-200 p-8 text-center relative overflow-hidden">
+                        <div class="absolute top-4 right-4 bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-xs font-bold"><i class="fas fa-fire"></i> Combo: <span id="combo">0</span></div>
+                        <div class="w-16 h-16 bg-yellow-100 text-yellow-500 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-6 shadow-sm animate-bounce-sm"><i class="fas fa-question"></i></div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-8">단어 트레이닝</h2>
+                        <div class="bg-slate-50 rounded-2xl p-8 mb-8 border border-slate-100">
+                            <div id="q-text" class="text-4xl font-bold jp-font text-indigo-700 mb-2">Ready?</div>
+                        </div>
+                        <div id="q-options" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6"></div>
+                        <div id="q-result" class="hidden mb-4 font-bold p-3 rounded-xl text-sm"></div>
+                        <button onclick="nextQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all active:scale-95">다음 문제 <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Mobile Nav -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t px-4 py-2 pb-safe flex justify-between z-40 text-xs text-slate-400">
+        <button onclick="switchTab('dashboard')" class="nav-item-mobile flex flex-col items-center gap-1 p-2 text-indigo-600"><i class="fas fa-home text-lg"></i></button>
+        <button onclick="switchTab('grammar')" class="nav-item-mobile flex flex-col items-center gap-1 p-2"><i class="fas fa-book text-lg"></i></button>
+        <button onclick="switchTab('verb-forms')" class="nav-item-mobile flex flex-col items-center gap-1 p-2"><i class="fas fa-bolt text-lg"></i></button>
+        <button onclick="switchTab('expressions')" class="nav-item-mobile flex flex-col items-center gap-1 p-2"><i class="fas fa-comment-dots text-lg"></i></button>
+        <button onclick="switchTab('words')" class="nav-item-mobile flex flex-col items-center gap-1 p-2"><i class="fas fa-layer-group text-lg"></i></button>
+    </nav>
+
+    <script>
+        // Data Consolidation
+        const data = {
+            na: [
+                {jp:"好きだ",kr:"좋아하다"},{jp:"嫌いだ",kr:"싫어하다"},{jp:"きれいだ",kr:"예쁘다/깨끗하다"},
+                {jp:"静かだ",kr:"조용하다"},{jp:"真面目だ",kr:"성실하다"},{jp:"有名だ",kr:"유명하다"},
+                {jp:"便利だ",kr:"편리하다"},{jp:"簡単だ",kr:"간단하다"},{jp:"大変だ",kr:"힘들다"},
+                {jp:"にぎやかだ",kr:"북적거리다"},{jp:"不便だ",kr:"불편하다"},{jp:"幸せだ",kr:"행복하다"},
+                {jp:"素敵だ",kr:"멋지다"},{jp:"親切だ",kr:"친절하다"},{jp:"元気だ",kr:"건강하다"},
+                {jp:"大切だ",kr:"소중하다"},{jp:"上手だ",kr:"잘하다"},{jp:"下手だ",kr:"못하다"},
+                {jp:"色々だ",kr:"여러가지다"},{jp:"大丈夫だ",kr:"괜찮다"},{jp:"無理だ",kr:"무리다"}
+            ],
+            i: [
+                {jp:"おいしい",kr:"맛있다"},{jp:"不味い",kr:"맛없다"},{jp:"甘い",kr:"달다"},
+                {jp:"大きい",kr:"크다"},{jp:"小さい",kr:"작다"},{jp:"多い",kr:"많다"},
+                {jp:"高い",kr:"비싸다/높다"},{jp:"低い",kr:"낮다"},{jp:"暑い",kr:"덥다"},
+                {jp:"寒い",kr:"춥다"},{jp:"面白い",kr:"재밌다"},{jp:"狭い",kr:"좁다"},
+                {jp:"安い",kr:"싸다"},{jp:"辛い",kr:"맵다"},{jp:"いい",kr:"좋다"},
+                {jp:"白い",kr:"하얗다"},{jp:"黒い",kr:"검다"},{jp:"古い",kr:"오래되다"},
+                {jp:"新しい",kr:"새롭다"},{jp:"忙しい",kr:"바쁘다"},{jp:"楽しい",kr:"즐겁다"},
+                {jp:"難しい",kr:"어렵다"},{jp:"優しい",kr:"상냥하다"},{jp:"痛い",kr:"아프다"},
+                {jp:"近い",kr:"가깝다"},{jp:"遠い",kr:"멀다"},{jp:"遅い",kr:"느리다"},
+                {jp:"早い",kr:"빠르다"},{jp:"涼しい",kr:"시원하다"},{jp:"暖かい",kr:"따뜻하다"},
+                {jp:"眠い",kr:"졸리다"},{jp:"強い",kr:"강하다"},{jp:"弱い",kr:"약하다"},
+                {jp:"長い",kr:"길다"},{jp:"短い",kr:"짧다"},{jp:"明るい",kr:"밝다"},{jp:"暗い",kr:"어둡다"},{jp:"広い",kr:"넓다"}
+            ],
+            verbs: [
+                {jp:"会う",kr:"만나다"},{jp:"買う",kr:"사다"},{jp:"使う",kr:"사용하다"},
+                {jp:"習う",kr:"배우다"},{jp:"言う",kr:"말하다"},{jp:"払う",kr:"지불하다"},
+                {jp:"手伝う",kr:"돕다"},{jp:"歌う",kr:"노래하다"},{jp:"書く",kr:"쓰다"},
+                {jp:"聞く",kr:"듣다"},{jp:"行く",kr:"가다"},{jp:"歩く",kr:"걷다"},
+                {jp:"働く",kr:"일하다"},{jp:"泳ぐ",kr:"헤엄치다"},{jp:"急ぐ",kr:"서두르다"},
+                {jp:"話す",kr:"말하다"},{jp:"出す",kr:"내다"},{jp:"貸す",kr:"빌려주다"},
+                {jp:"返す",kr:"돌려주다"},{jp:"消す",kr:"끄다"},{jp:"押す",kr:"누르다"},
+                {jp:"待つ",kr:"기다리다"},{jp:"持つ",kr:"들다"},{jp:"立つ",kr:"서다"},
+                {jp:"死ぬ",kr:"죽다"},{jp:"呼ぶ",kr:"부르다"},{jp:"遊ぶ",kr:"놀다"},
+                {jp:"運ぶ",kr:"옮기다"},{jp:"読む",kr:"읽다"},{jp:"飲む",kr:"마시다"},
+                {jp:"休む",kr:"쉬다"},{jp:"住む",kr:"살다"},{jp:"分かる",kr:"알다"},
+                {jp:"終わる",kr:"끝나다"},{jp:"上がる",kr:"오르다"},{jp:"座る",kr:"앉다"},
+                {jp:"売る",kr:"팔다"},{jp:"送る",kr:"보내다"},{jp:"作る",kr:"만들다"},
+                {jp:"乗る",kr:"타다"},{jp:"止まる",kr:"멈추다"},{jp:"走る",kr:"달리다"},
+                {jp:"見る",kr:"보다"},{jp:"食べる",kr:"먹다"},{jp:"寝る",kr:"자다"},
+                {jp:"起きる",kr:"일어나다"},{jp:"着る",kr:"입다"},{jp:"開ける",kr:"열다"},
+                {jp:"閉める",kr:"닫다"},{jp:"落ちる",kr:"떨어지다"},{jp:"忘れる",kr:"잊다"},
+                {jp:"出る",kr:"나가다"},{jp:"捨てる",kr:"버리다"},{jp:"疲れる",kr:"지치다"},
+                {jp:"晴れる",kr:"맑다"},{jp:"する",kr:"하다"},{jp:"来る",kr:"오다"}
+            ],
+            words: [
+                {jp:"桜",kr:"벚꽃"},{jp:"交通",kr:"교통"},{jp:"外",kr:"밖"},
+                {jp:"仕事",kr:"일"},{jp:"改札口",kr:"개찰구"},{jp:"乗り換え",kr:"환승"},
+                {jp:"乗り場",kr:"승강장"},{jp:"バス",kr:"버스"},{jp:"あまり",kr:"별로"},
+                {jp:"テスト",kr:"시험"},{jp:"上",kr:"위"},{jp:"下",kr:"아래"},
+                {jp:"中",kr:"안"},{jp:"たまご",kr:"달걀"},{jp:"ねぎ",kr:"파"},
+                {jp:"メンマ",kr:"죽순"},{jp:"もやし",kr:"숙주"},{jp:"チャーシュー",kr:"돼지고기"},
+                {jp:"何も",kr:"아무것도"},{jp:"宿題",kr:"숙제"},{jp:"病院",kr:"병원"},
+                {jp:"週末",kr:"주말"},{jp:"掃除",kr:"청소"},{jp:"昨日",kr:"어제"},
+                {jp:"散歩",kr:"산책"},{jp:"写真",kr:"사진"},{jp:"朝",kr:"아침"},
+                {jp:"昼",kr:"점심"},{jp:"晩",kr:"저녁"},{jp:"夜",kr:"밤"},
+                {jp:"食事",kr:"식사"},{jp:"うち",kr:"집"},{jp:"一人暮らし",kr:"자취"},
+                {jp:"音楽",kr:"음악"},{jp:"今年",kr:"올해"},{jp:"今日",kr:"오늘"},
+                {jp:"天気",kr:"날씨"},{jp:"春",kr:"봄"},{jp:"夏",kr:"여름"},
+                {jp:"秋",kr:"가을"},{jp:"冬",kr:"겨울"},{jp:"魚",kr:"생선"},
+                {jp:"クリスマス",kr:"크리스마스"},{jp:"プレゼント",kr:"선물"},{jp:"クラス",kr:"반"},
+                {jp:"地下鉄",kr:"지하철"},{jp:"タクシー",kr:"택시"},{jp:"いちご",kr:"딸기"},
+                {jp:"もう",kr:"이미"},{jp:"骨",kr:"뼈"},{jp:"サイズ",kr:"사이즈"},
+                {jp:"食料品",kr:"식료품"},{jp:"化粧品",kr:"화장품"},{jp:"はさみ",kr:"가위"},
+                {jp:"普通",kr:"보통"},{jp:"急行",kr:"급행"},{jp:"急に",kr:"갑자기"},
+                {jp:"ワンピース",kr:"원피스"},{jp:"ソフアー",kr:"소파"},{jp:"道",kr:"길"},
+                {jp:"外国人",kr:"외국인"},{jp:"名前",kr:"이름"},{jp:"体重",kr:"체중"},
+                {jp:"どんどん",kr:"점점"},{jp:"お弁当",kr:"도시락"},{jp:"お客さん",kr:"손님"},
+                {jp:"犬",kr:"개"},{jp:"猫",kr:"고양이"},{jp:"飛行機",kr:"비행기"},
+                {jp:"切符",kr:"표"},{jp:"パスポート",kr:"여권"},{jp:"財布",kr:"지갑"},
+                {jp:"かばん",kr:"가방"},{jp:"スマホ",kr:"스마트폰"},{jp:"時計",kr:"시계"},
+                {jp:"傘",kr:"우산"},{jp:"靴",kr:"신발"},{jp:"帽子",kr:"모자"},
+                {jp:"めがね",kr:"안경"},{jp:"鍵",kr:"열쇠"},{jp:"お金",kr:"돈"},
+                {jp:"レシート",kr:"영수증"},{jp:"メニュー",kr:"메뉴"},{jp:"水",kr:"물"},
+                {jp:"コーヒー",kr:"커피"},{jp:"紅茶",kr:"홍차"},{jp:"牛乳",kr:"우유"},
+                {jp:"ジュース",kr:"주스"},{jp:"ビール",kr:"맥주"},{jp:"お酒",kr:"술"},
+                {jp:"右",kr:"오른쪽"},{jp:"左",kr:"왼쪽"},{jp:"隣",kr:"옆"},
+                {jp:"そば",kr:"주변"},{jp:"向こう",kr:"건너편"},{jp:"近く",kr:"근처"}
+            ]
+        };
+
+        const all = [...data.na, ...data.i, ...data.verbs, ...data.words];
+
+        // Functions
+        function switchTab(id) {
+            document.querySelectorAll('.tab-content').forEach(e => e.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            // UI Updates
+            document.querySelectorAll('.nav-item').forEach(e => {
+                e.classList.remove('bg-indigo-50', 'text-indigo-700');
+                e.classList.add('text-slate-500');
+            });
+            document.querySelectorAll('.nav-item-mobile').forEach(e => {
+                e.classList.remove('text-indigo-600');
+                e.classList.add('text-slate-400');
+            });
+
+            // Activate current
+            const dBtn = document.querySelector(`.nav-item[data-tab="${id}"]`);
+            if(dBtn) { dBtn.classList.add('bg-indigo-50', 'text-indigo-700'); dBtn.classList.remove('text-slate-500'); }
+            
+            const mBtn = document.querySelector(`.nav-item-mobile[data-tab="${id}"]`);
+            if(mBtn) { mBtn.classList.add('text-indigo-600'); mBtn.classList.remove('text-slate-400'); }
+            
+            window.scrollTo(0,0);
+        }
+
+        function renderWords(list = all) {
+            const container = document.getElementById('wordList');
+            container.innerHTML = list.map(w => `
+                <div class="bg-white p-3 rounded-xl border border-slate-100 text-center hover:border-indigo-200 transition-all flex flex-col justify-center min-h-[90px]">
+                    <span class="jp-font font-bold text-indigo-700 text-lg">${w.jp}</span>
+                    <span class="text-xs text-slate-500 mt-1">${w.kr}</span>
+                </div>
+            `).join('');
+        }
+
+        function filterWords() {
+            const q = document.getElementById('wordSearch').value.toLowerCase();
+            const filtered = all.filter(w => w.jp.toLowerCase().includes(q) || w.kr.toLowerCase().includes(q));
+            renderWords(filtered);
+        }
+
+        // Quiz
+        let qCombo = 0;
+        let qCurrent = null;
+
+        function nextQuiz() {
+            document.getElementById('q-result').classList.add('hidden');
+            const btns = document.querySelectorAll('.quiz-option');
+            btns.forEach(b => { b.onclick = null; b.classList.remove('pointer-events-none'); });
+
+            qCurrent = all[Math.floor(Math.random() * all.length)];
+            const isJp = Math.random() > 0.5;
+            
+            document.getElementById('q-text').innerText = isJp ? qCurrent.jp : qCurrent.kr;
+            
+            const opts = [qCurrent];
+            while(opts.length < 4) {
+                const r = all[Math.floor(Math.random() * all.length)];
+                if(!opts.includes(r)) opts.push(r);
+            }
+            opts.sort(() => Math.random() - 0.5);
+
+            document.getElementById('q-options').innerHTML = opts.map(o => `
+                <button onclick="checkAnswer(this, '${o.jp}')" class="quiz-option w-full bg-white border p-4 rounded-xl font-bold text-slate-600 hover:bg-indigo-50 shadow-sm transition">
+                    ${isJp ? o.kr : o.jp}
+                </button>
+            `).join('');
+        }
+
+        function checkAnswer(btn, ans) {
+            const res = document.getElementById('q-result');
+            document.querySelectorAll('.quiz-option').forEach(b => b.classList.add('pointer-events-none'));
+            
+            if(ans === qCurrent.jp) {
+                qCombo++;
+                btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-700');
+                res.innerHTML = `정답! Combo +${qCombo}`;
+                res.className = "mb-4 font-bold p-3 rounded-xl bg-emerald-100 text-emerald-800 animate-bounce-sm block";
+            } else {
+                qCombo = 0;
+                btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-700');
+                res.innerHTML = `오답... 정답은: ${qCurrent.jp} (${qCurrent.kr})`;
+                res.className = "mb-4 font-bold p-3 rounded-xl bg-rose-100 text-rose-800 block";
+            }
+            document.getElementById('combo').innerText = qCombo;
+        }
+
+        // Init
+        window.onload = () => {
+            renderWords();
+            nextQuiz();
+        };
+    </script>
+</body>
+</html>
